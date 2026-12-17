@@ -9,7 +9,7 @@ YEAR ?= $(shell date +%Y)
 # Pin the Make targets to the Go version declared in go.mod. CI overrides this
 # with GOTOOLCHAIN=local after setup-go installs the same version. Keep the
 # patch level current: it carries standard-library security fixes.
-GOTOOLCHAIN ?= go1.26.11
+GOTOOLCHAIN ?= go1.26.12
 export GOTOOLCHAIN
 
 # Get the currently used golang install path (in GOPATH/bin, unless GOBIN is set)

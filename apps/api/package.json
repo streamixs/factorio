@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@factorio/shared": "workspace:*",
-    "@kubernetes/client-node": "^2.0.2",
+    "@kubernetes/client-node": "^2.0.3",
     "@nestjs/common": "^12.6.0",
     "@nestjs/core": "^12.6.0",
     "@nestjs/platform-express": "^12.6.0",
@@ -39,7 +39,7 @@
     "@types/express": "^5.0.0",
     "@types/node": "^26.6.6",
     "@types/supertest": "^7.0.0",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "oxlint": "^1.94.0",
     "oxlint-tsgolint": "^7.0.2008",
     "prettier": "^3.10.1",
@@ -47,6 +47,6 @@
     "supertest": "^7.3.2",
     "typescript": "^6.0.2",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
