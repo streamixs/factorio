@@ -74,25 +74,32 @@ function isSameOriginMutation(request: NextRequest): boolean {
   return site === null || site === 'same-origin' || site === 'none';
 }
 
-function decodeBasicHeader(header: string | null): string | undefined {
+function decodeBasicHeader(
+  header: string | null,
+): Uint8Array<ArrayBuffer> | undefined {
   if (header === null || !header.startsWith('Basic ')) {
     return undefined;
   }
 
   try {
-    return atob(header.slice('Basic '.length));
+    const binary = atob(header.slice('Basic '.length));
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    return bytes;
   } catch {
     return undefined;
   }
 }
 
 async function credentialsMatch(
-  provided: string,
+  provided: Uint8Array<ArrayBuffer>,
   expected: string,
 ): Promise<boolean> {
   const encoder = new TextEncoder();
   const [providedHash, expectedHash] = await Promise.all([
-    crypto.subtle.digest('SHA-256', encoder.encode(provided)),
+    crypto.subtle.digest('SHA-256', provided),
     crypto.subtle.digest('SHA-256', encoder.encode(expected)),
   ]);
 
